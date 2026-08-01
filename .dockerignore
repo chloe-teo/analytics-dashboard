@@ -1,0 +1,13 @@
+.git
+.gitignore
+.env
+.env.local
+__pycache__
+*.pyc
+.pytest_cache
+.venv
+venv
+*.md
+.github
+k8s
+helm

@@ -1,0 +1,14 @@
+apiVersion: v2
+name: analytics-dashboard
+description: A Helm chart for Analytics Dashboard - FastAPI web app with Kubernetes & GitOps
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
+home: https://github.com/chloe-teo/sample-app
+sources:
+  - https://github.com/chloe-teo/sample-app
+maintainers:
+  - name: Chloe Teo
+keywords:
+  - fastapi
+  - kubernetes

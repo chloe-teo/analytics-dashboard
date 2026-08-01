@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Analytics Dashboard</h1>
+            <p class="subtitle">Regional analytics data</p>
+        </header>
+
+        <div class="status-section">
+            <div class="status-card">
+                <div class="status-indicator" id="health-status"></div>
+                <h3>Service Status</h3>
+                <p id="health-text">Checking...</p>
+                <small id="health-time"></small>
+            </div>
+        </div>
+
+        <div class="stats-section">
+            <h2>📊 Statistics</h2>
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-value" id="total-visits">0</div>
+                    <div class="stat-label">Total Events</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="unique-countries">0</div>
+                    <div class="stat-label">Unique Countries</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="last-visit">N/A</div>
+                    <div class="stat-label">Last Visit</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="countries-section">
+            <h2>🗺️ Top Countries</h2>
+            <div id="countries-list" class="countries-list">
+                <p class="loading">Loading country data...</p>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h3>ℹ️ API Endpoints</h3>
+            <div class="endpoints">
+                <div class="endpoint">
+                    <code>GET /</code>
+                    <span>Dashboard + Auto-records visit with country</span>
+                </div>
+                <div class="endpoint">
+                    <code>GET /api/health</code>
+                    <span>Service health check (200 OK)</span>
+                </div>
+                <div class="endpoint">
+                    <code>GET /api/stats</code>
+                    <span>Visit statistics (placeholder)</span>
+                </div>
+                <div class="endpoint">
+                    <code>GET /docs</code>
+                    <span>Interactive API documentation (Swagger)</span>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Visit Tracker v1.0.0 | Powered by FastAPI, Kubernetes & Azure</p>
+        </footer>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

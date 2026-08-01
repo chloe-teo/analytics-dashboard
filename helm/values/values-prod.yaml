@@ -1,0 +1,53 @@
+# Production environment values
+# Use with: helm install analytics-dashboard ./helm -f helm/values/values-prod.yaml
+
+image:
+  repository: ghcr.io/YOUR_USERNAME/analytics-dashboard
+  tag: latest
+  pullPolicy: IfNotPresent
+
+deployment:
+  replicaCount: 3
+  revisionHistoryLimit: 10
+
+resources:
+  requests:
+    memory: "128Mi"
+    cpu: "200m"
+  limits:
+    memory: "512Mi"
+    cpu: "1000m"
+
+livenessProbe:
+  enabled: true
+  initialDelaySeconds: 15
+  periodSeconds: 10
+
+readinessProbe:
+  enabled: true
+  initialDelaySeconds: 10
+  periodSeconds: 5
+
+autoscaling:
+  enabled: true
+  minReplicas: 3
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 70
+  targetMemoryUtilizationPercentage: 75
+
+podDisruptionBudget:
+  enabled: true
+  minAvailable: 2
+
+affinity:
+  podAntiAffinity:
+    preferredDuringSchedulingIgnoredDuringExecution:
+    - weight: 100
+      podAffinityTerm:
+        labelSelector:
+          matchExpressions:
+          - key: app
+            operator: In
+            values:
+            - visit-tracker
+        topologyKey: kubernetes.io/hostname

@@ -1,0 +1,127 @@
+# Default values for analytics-dashboard
+# This is a YAML-formatted file.
+# Declare variables to be passed into your templates.
+
+# Namespace configuration
+namespace:
+  create: true
+  name: analytics-dashboard
+
+# Image configuration
+image:
+  registry: docker.io
+  repository: chloeteo/analytics-dashboard
+  tag: latest
+  pullPolicy: Always
+
+# Deployment configuration
+deployment:
+  name: analytics-dashboard
+  replicaCount: 2
+  revisionHistoryLimit: 3  # Number of old ReplicaSets to retain for rollback
+
+# Pod configuration
+pod:
+  labels:
+    app: analytics-dashboard
+    version: v1
+
+# Container configuration
+container:
+  name: analytics-dashboard
+  port: 8000
+  protocol: TCP
+
+# Resources
+resources:
+  requests:
+    memory: "64Mi"
+    cpu: "100m"
+  limits:
+    memory: "256Mi"
+    cpu: "500m"
+
+# Probes configuration
+livenessProbe:
+  enabled: true
+  httpGet:
+    path: /health
+    port: 8000
+  initialDelaySeconds: 10
+  periodSeconds: 10
+  timeoutSeconds: 3
+  failureThreshold: 3
+
+readinessProbe:
+  enabled: true
+  httpGet:
+    path: /health
+    port: 8000
+  initialDelaySeconds: 5
+  periodSeconds: 5
+  timeoutSeconds: 3
+  failureThreshold: 3
+
+# Service configuration
+service:
+  enabled: true
+  name: analytics-dashboard
+  type: ClusterIP
+  port: 80
+  targetPort: 8000
+  protocol: TCP
+  labels:
+    app: analytics-dashboard
+
+# ConfigMap configuration
+configMap:
+  enabled: true
+  name: analytics-dashboard-config
+  data:
+    AZURE_TABLE_NAME: "visits"
+
+# Secrets configuration (must be created separately)
+secrets:
+  enabled: true
+  name: azure-storage
+  azureStorageKey: connection-string
+
+# Azure Storage configuration
+azure:
+  storageConnectionString: ""  # Set via secrets
+  containerName: "visits"
+
+# Environment variables
+env:
+  - name: AZURE_CONTAINER_NAME
+    valueFrom:
+      configMapKeyRef:
+        name: visit-tracker-config
+        key: AZURE_CONTAINER_NAME
+  - name: AZURE_STORAGE_CONNECTION_STRING
+    valueFrom:
+      secretKeyRef:
+        name: azure-storage
+        key: connection-string
+
+# Pod Disruption Budget (for high availability)
+podDisruptionBudget:
+  enabled: false
+  minAvailable: 1
+
+# Auto-scaling
+autoscaling:
+  enabled: false
+  minReplicas: 2
+  maxReplicas: 4
+  targetCPUUtilizationPercentage: 80
+  targetMemoryUtilizationPercentage: 80
+
+# Node affinity
+affinity: {}
+
+# Tolerations
+tolerations: []
+
+# Node selector
+nodeSelector: {}
